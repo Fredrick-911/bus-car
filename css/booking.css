@@ -1,0 +1,420 @@
+/* ============================================
+   BUSCAR – Booking Search Bar
+   Wider, lower profile – overlaps hero
+   ============================================ */
+
+.booking {
+  position: relative;
+  z-index: 20;
+  margin-top: -64px;
+  padding: 0 20px 28px;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.booking__card {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.06),
+    0 12px 28px -4px rgba(0, 0, 0, 0.12);
+  padding: 12px 18px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.booking__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.booking__trip-type {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.booking__radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #333;
+}
+
+.booking__radio input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.booking__radio-custom {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid #c4c4c4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.booking__radio-custom::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.booking__radio input:checked + .booking__radio-custom {
+  border-color: #1a1a1a;
+}
+
+.booking__radio input:checked + .booking__radio-custom::after {
+  transform: scale(1);
+}
+
+.booking__radio input:focus-visible + .booking__radio-custom {
+  outline: 2px solid #c9a227;
+  outline-offset: 2px;
+}
+
+.booking__promo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #666;
+  white-space: nowrap;
+}
+
+.booking__promo-logo {
+  height: 16px;
+  width: auto;
+  object-fit: contain;
+}
+
+.booking__form {
+  display: flex;
+  align-items: stretch;
+  background: #fafafa;
+  border: 1px solid #e8e8e8;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.booking__field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.booking__field-icon {
+  flex-shrink: 0;
+  color: #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.booking__field-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.booking__field-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.booking__field-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.booking__field-input {
+  border: none;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #1a1a1a;
+  outline: none;
+  width: 100%;
+  font-family: inherit;
+  padding: 0;
+}
+
+.booking__field-input::placeholder {
+  color: #aaa;
+  font-weight: 400;
+}
+
+.booking__date-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.booking__date-quick {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.booking__field-input--date {
+  font-size: 12.5px;
+  color: #555;
+  max-width: 120px;
+}
+
+.booking__divider {
+  width: 1px;
+  background: #e0e0e0;
+  align-self: stretch;
+  margin: 8px 0;
+  flex-shrink: 0;
+}
+
+.booking__submit {
+  flex-shrink: 0;
+  margin: 6px;
+  padding: 0 26px;
+  background: #2d2d2d;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border-radius: 9999px;
+  transition: background 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+}
+
+.booking__submit:hover,
+.booking__submit:focus-visible {
+  background: #1a1a1a;
+  transform: translateY(-1px);
+}
+
+.booking__submit:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .booking {
+    margin-top: -48px;
+    padding: 0 14px 24px;
+  }
+  .booking__form {
+    flex-wrap: wrap;
+  }
+  .booking__field {
+    flex: 1 1 40%;
+  }
+  .booking__divider {
+    display: none;
+  }
+  .booking__submit {
+    flex: 1 1 100%;
+    margin: 0 6px 6px;
+    height: 42px;
+  }
+}
+
+/* ============================================
+   MOBILE – grey card, stacked white fields,
+   grey pill button (hero is hidden here)
+   ============================================ */
+
+@media (max-width: 600px) {
+  .booking {
+    margin-top: 15px;
+    padding: 0 14px 24px;
+  }
+
+  .booking__card {
+    background: #f3f3f3;
+    border: none;
+    box-shadow: none;
+    border-radius: 16px;
+    padding: 14px 8px 8px;
+  }
+
+  .booking__top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin: 0 0 14px;
+    padding: 0 6px;
+  }
+
+  .booking__trip-type {
+    gap: 18px;
+  }
+
+  .booking__radio {
+    font-size: 15px;
+    color: #555;
+    gap: 8px;
+  }
+
+  .booking__radio-custom {
+    width: 19px;
+    height: 19px;
+    background: #fff;
+    border: 2px solid #d6d6d6;
+  }
+
+  .booking__radio-custom::after {
+    background: #fff;
+  }
+
+  .booking__radio input:checked + .booking__radio-custom {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+  }
+
+  .booking__promo {
+    justify-content: flex-end;
+    font-size: 14px;
+    color: #555;
+    gap: 8px;
+  }
+
+  .booking__promo-logo {
+    height: 22px;
+  }
+
+  /* form: stacked boxes */
+  .booking__form {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .booking__field {
+    flex: none;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 14px;
+    row-gap: 8px;
+    align-items: center;
+    background: #fff;
+    border: 1.5px solid #c9c9c9;
+    border-radius: 8px;
+    padding: 11px 14px 12px;
+    position: relative;
+  }
+
+  /* label on top, icon + input on the second row */
+  .booking__field-body {
+    display: contents;
+  }
+
+  .booking__field-label {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #555;
+  }
+
+  .booking__field-icon {
+    grid-column: 1;
+    grid-row: 2;
+    color: #444;
+  }
+
+  .booking__field-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .booking__field-input,
+  .booking__date-row {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .booking__field-input {
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .booking__field-input::placeholder {
+    color: #66758f;
+    font-weight: 500;
+  }
+
+  /* date: show the formatted text (set by booking.js), hide the native input */
+  .booking__date-row {
+    position: relative;
+  }
+
+  .booking__date-quick {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a1a;
+  }
+
+  .booking__field-input--date {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    max-width: none;
+  }
+
+  .booking__submit {
+    flex: none;
+    width: 100%;
+    margin: 6px 0 0;
+    padding: 0;
+    min-height: 51px;
+    height: 51px;
+    background: #6b6b6b;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .booking__submit:hover,
+  .booking__submit:focus-visible {
+    background: #585858;
+  }
+}

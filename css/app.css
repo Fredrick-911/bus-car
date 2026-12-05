@@ -1,0 +1,90 @@
+/* ============================================
+   DOWNLOAD APP – phone sits on the footer edge
+   ============================================ */
+
+.app-download {
+  width: 100%;
+  max-width: 1240px;
+  /* pulls the phone up under the routes panel
+     (features + routes add ~96px of bottom padding above this section) */
+  margin: -70px auto 0;
+  padding: 0 20px;
+}
+
+.app-download__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 16vw, 300px);
+}
+
+/* Fixed visible window: only the top of the phone shows,
+   its bottom is cut by the footer's top edge */
+.app-download__phone {
+  flex-shrink: 0;
+  width: clamp(180px, 20vw, 275px);
+  aspect-ratio: 275 / 175;
+  overflow: hidden;
+}
+
+.app-download__phone img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.app-download__stores {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-download__badge {
+  display: block;
+  line-height: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.app-download__badge:hover {
+  transform: translateY(-3px);
+  opacity: 0.92;
+}
+
+.app-download__badge img {
+  display: block;
+  width: 199px;
+  height: auto;
+  max-width: none;
+}
+
+/* ---------- Tablet / mobile: phone on top, badges stacked below ---------- */
+@media (max-width: 860px) {
+  .app-download {
+    padding: 0 14px 8px;
+  }
+
+  .app-download__inner {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .app-download__phone {
+    width: 275px;
+    max-width: 100%;
+  }
+
+  .app-download__stores {
+    flex-direction: column;
+    gap: 17px;
+  }
+}
+
+@media (max-width: 520px) {
+  /* features has smaller bottom padding on mobile */
+  .app-download {
+    margin-top: -66px;
+  }
+}

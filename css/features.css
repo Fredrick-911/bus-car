@@ -1,0 +1,174 @@
+/* ============================================
+   BUSCAR – Amenities & Why Us cards
+   Same height / length for both grids
+   ============================================ */
+
+.features {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 40px 20px 40px;
+}
+
+.features__block {
+  margin-bottom: 40px;
+}
+
+.features__block:last-child {
+  margin-bottom: 0;
+}
+
+.features__header {
+  margin-bottom: 20px;
+}
+
+.features__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 3px;
+  letter-spacing: -0.01em;
+}
+
+.features__subtitle {
+  font-size: 0.88rem;
+  color: #777;
+  font-weight: 400;
+}
+
+/* ---------- Shared card ---------- */
+.feature-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.09),
+    0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feature-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.feature-card__icon img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.feature-card__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.feature-card__text {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #666;
+  margin-top: 5px;
+}
+
+/* ---------- Amenities ---------- */
+.features__grid--amenities {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.feature-card--amenity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 14px 16px;
+  min-height: 118px;
+}
+
+.feature-card--amenity .feature-card__icon img {
+  width: 42px;
+  height: 42px;
+}
+
+/* ---------- Why Us – matched height to amenities ---------- */
+.features__grid--why {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.feature-card--why {
+  padding: 16px 14px 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 118px;
+}
+
+.feature-card__icon--circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f5f7ff;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.feature-card__icon--circle img {
+  width: 26px;
+  height: 26px;
+}
+
+.features__grid--why .feature-card:nth-child(1) .feature-card__icon--circle { background: #eef4ff; }
+.features__grid--why .feature-card:nth-child(2) .feature-card__icon--circle { background: #f3eeff; }
+.features__grid--why .feature-card:nth-child(3) .feature-card__icon--circle { background: #eefaf3; }
+.features__grid--why .feature-card:nth-child(4) .feature-card__icon--circle { background: #fff8ee; }
+.features__grid--why .feature-card:nth-child(5) .feature-card__icon--circle { background: #eef6ff; }
+.features__grid--why .feature-card:nth-child(6) .feature-card__icon--circle { background: #fff0f0; }
+
+.features__grid--why .feature-card:nth-child(5) { grid-column: 2 / 3; }
+.features__grid--why .feature-card:nth-child(6) { grid-column: 3 / 4; }
+
+@media (max-width: 900px) {
+  .features__grid--amenities,
+  .features__grid--why {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .features__grid--why .feature-card:nth-child(5),
+  .features__grid--why .feature-card:nth-child(6) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .features {
+    padding: 28px 14px 36px;
+  }
+  .features__grid--amenities,
+  .features__grid--why {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .feature-card--amenity,
+  .feature-card--why {
+    min-height: 100px;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px) scale(1.01);
+  }
+}

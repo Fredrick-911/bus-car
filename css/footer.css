@@ -1,0 +1,285 @@
+/* ============================================
+   FOOTER
+   (no z-index on purpose, so the fixed cookie
+   bar and chat bubble stack against the whole page)
+   ============================================ */
+
+.footer {
+  position: relative;
+  width: 100%;
+  background: #1a1a1a;
+  color: #fff;
+  border-radius: 14px 14px 0 0;
+}
+
+/* Four evenly spaced items: BUSCAR, Travler, Voltic, store badges */
+.footer__inner {
+  max-width: 1338px;
+  margin: 0 auto;
+  padding: 26px 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+/* Lets the three logos spread evenly with the store badges (desktop) */
+.footer__brands {
+  display: contents;
+}
+
+.footer__brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  line-height: 0;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer__brand:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.footer__brand img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.footer__brand--buscar img  { height: 34px; }
+.footer__brand--travler img { height: 30px; }
+.footer__brand--voltic img  { height: 45px; }
+
+.footer__stores {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.footer__store {
+  display: block;
+  line-height: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.footer__store:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.footer__store img {
+  display: block;
+  width: 99px;
+  height: auto;
+  max-width: none;
+}
+
+/* ---------- Contact + links band ---------- */
+
+.footer__bottom {
+  margin-top: 16px;
+  padding: 12px 24px 18px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.footer__mail {
+  display: inline-flex;
+  color: #fff;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.footer__mail:hover {
+  opacity: 1;
+}
+
+.footer__mail svg {
+  width: 22px;
+  height: 22px;
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+.footer__links a {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.92);
+  transition: color 0.2s ease;
+}
+
+.footer__links a:hover,
+.footer__links a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ============================================
+   COOKIE BAR – fixed to the bottom of the screen,
+   covers the lower part of the footer
+   ============================================ */
+
+.cookie-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  background: #1a1a1a;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.cookie-bar__text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0 0 20px;
+}
+
+.cookie-bar__text a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookie-bar__btn {
+  display: inline-block;
+  padding: 9px 14px;
+  background: #e53935;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.2;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.cookie-bar__btn:hover {
+  background: #c62828;
+  transform: translateY(-1px);
+}
+
+.cookie-bar.is-hidden {
+  display: none;
+}
+
+/* ============================================
+   CHAT BUBBLE – opens WhatsApp (see footer.js)
+   ============================================ */
+
+.chat-bubble {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fff;
+  border: none;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    0 0 0 6px rgba(128, 128, 128, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chat-bubble:hover {
+  background: #2c2c2c;
+  transform: scale(1.06);
+}
+
+.chat-bubble svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 900px) {
+  .footer__inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 16px 0;
+  }
+
+  .footer__brands {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px 36px;
+  }
+}
+
+@media (max-width: 600px) {
+  /* stacked like the mobile reference */
+  .footer__brands {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .footer__brand--buscar img { height: 40px; }
+
+  .footer__stores {
+    margin-top: 32px;
+    gap: 15px;
+  }
+
+  .footer__bottom {
+    margin-top: 21px;
+    padding: 19px 20px 24px;
+    gap: 22px;
+  }
+
+  .footer__mail svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer__links {
+    width: 100%;
+    max-width: 360px;
+    justify-content: space-between;
+    gap: 8px 10px;
+  }
+
+  .footer__links a {
+    font-size: 12px;
+  }
+
+  .cookie-bar__text {
+    font-size: 13.5px;
+  }
+
+  /* floats just above the cookie bar so it never covers the text */
+  .chat-bubble {
+    right: 16px;
+    bottom: calc(var(--cookie-bar-h, 0px) + 16px);
+  }
+}
