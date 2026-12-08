@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Search Buses – BUSCAR</title>
   <link rel="stylesheet" href="css/search.css" />
+  <link rel="stylesheet" href="css/checkout.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -101,19 +102,64 @@
   <!-- Checkout modal -->
   <div class="modal" id="modal" hidden>
     <div class="modal__backdrop" data-close></div>
+
     <form class="modal__box" id="checkoutForm" role="dialog" aria-modal="true" aria-labelledby="modalTitle" novalidate>
-      <h3 id="modalTitle">Confirm your booking</h3>
-      <dl class="modal__list" id="modalList"></dl>
-      <label class="field">
-        <span>Your name</span>
-        <input type="text" id="passName" autocomplete="name" placeholder="e.g. Jane Wanjiku" required />
-      </label>
-      <p class="modal__error" id="modalError" hidden>Please enter your name.</p>
-      <div class="modal__actions">
-        <button type="button" class="btn btn--ghost" data-close>Back</button>
-        <button type="submit" class="btn btn--wa">Send on WhatsApp</button>
+
+      <!-- Step 1: review + passenger details -->
+      <div id="modalStep1">
+        <h3 id="modalTitle">Confirm your booking</h3>
+        <dl class="modal__list" id="modalList"></dl>
+
+        <div class="modal__fields">
+          <label class="field">
+            <span>Full name</span>
+            <input type="text" id="passName" autocomplete="name" placeholder="e.g. Jane Wanjiku" maxlength="60" />
+            <small class="field__error"></small>
+          </label>
+
+          <div class="modal__row">
+            <label class="field">
+              <span>ID / Passport</span>
+              <input type="text" id="passId" autocomplete="off" placeholder="e.g. 12345678" maxlength="20" />
+              <small class="field__error"></small>
+            </label>
+            <label class="field">
+              <span>Contact phone</span>
+              <input type="tel" id="passPhone" inputmode="tel" autocomplete="tel" placeholder="e.g. 0712345678" maxlength="16" />
+              <small class="field__error"></small>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Luggage allowance</span>
+            <select id="passLuggage">
+              <option value="No heavy luggage" selected>No heavy luggage</option>
+              <option value="1 heavy item">1 heavy item</option>
+              <option value="2 heavy items">2 heavy items</option>
+              <option value="3 or more heavy items">3 or more heavy items</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Special medical needs <em class="field__opt">(optional)</em></span>
+            <input type="text" id="passMedical" placeholder="e.g. wheelchair assistance" maxlength="120" />
+          </label>
+        </div>
+
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" data-close>Back</button>
+          <button type="submit" class="btn btn--wa">Send on WhatsApp</button>
+        </div>
+        <p class="modal__fine">This opens WhatsApp so the BUSCAR team can confirm your seats and payment.</p>
       </div>
-      <p class="modal__fine">This opens WhatsApp so the BUSCAR team can confirm your seats and payment.</p>
+
+      <!-- Step 2: sent -->
+      <div class="modal__done" id="modalStep2" hidden>
+        <h3>Your request is ready</h3>
+        <p>WhatsApp should now be open with your booking details. Tap send there to confirm with the BUSCAR team. If it didn’t open, use the button below.</p>
+        <a class="btn btn--wa" id="waLink" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+        <button type="button" class="btn btn--ghost" data-close>Close</button>
+      </div>
     </form>
   </div>
 

@@ -6,9 +6,7 @@
   "use strict";
 
   /* ================= CONFIG ================= */
-  const WHATSAPP_NUMBER = "254792865636";        // same BUSCAR number as footer.js
-  const WHATSAPP_INTRO = "I need some help with booking";
-  const INCLUDE_TRIP_DETAILS = true;             // false = send only the intro line
+  const WHATSAPP_NUMBER = "254792865636";        // same BUSCAR number as footer.js / pages.js
   const MAX_SEATS = 5;
 
   const D = window.BuscarData;
@@ -41,7 +39,9 @@
     seatGrid: $("#seatGrid"), selSeats: $("#selSeats"), selCount: $("#selCount"), selTotal: $("#selTotal"),
     boardingSel: $("#boardingSel"), droppingSel: $("#droppingSel"), checkout: $("#checkoutBtn"),
     modal: $("#modal"), modalForm: $("#checkoutForm"), modalList: $("#modalList"),
-    passName: $("#passName"), modalError: $("#modalError"),
+    step1: $("#modalStep1"), step2: $("#modalStep2"), waLink: $("#waLink"),
+    passName: $("#passName"), passId: $("#passId"), passPhone: $("#passPhone"),
+    passLuggage: $("#passLuggage"), passMedical: $("#passMedical"),
     toast: $("#toast")
   };
 
@@ -68,6 +68,16 @@
     });
   }
 
+  // "43 SEATER SULTAN AIR" -> "43 Seater Sultan Air"
+  function titleCase(s) {
+    return String(s).toLowerCase().replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+
+  // Remove characters that would break WhatsApp bold / italic formatting
+  function clean(s) {
+    return String(s || "").replace(/[*_~`]/g, "").replace(/\s+/g, " ").trim();
+  }
+
   function toast(msg) {
     els.toast.textContent = msg;
     els.toast.classList.add("is-on");
@@ -83,6 +93,14 @@
       if (av) return a < b ? -1 : 1;
       return Number(a) - Number(b);
     });
+  }
+
+  function setFieldError(input, message) {
+    const field = input.closest(".field");
+    if (!field) return;
+    field.classList.toggle("has-error", !!message);
+    const out = field.querySelector(".field__error");
+    if (out) out.textContent = message || "";
   }
 
   /* ================= QUERY + STATE ================= */
@@ -379,22 +397,77 @@
     if (open) els.mFrom.focus();
   }
 
-  function buildMessage(name) {
-    if (!INCLUDE_TRIP_DETAILS) return WHATSAPP_INTRO;
-    const d = details();
-    const lines = [
-      WHATSAPP_INTRO,
-      "",
-      "Name: " + name,
-      "Trip: " + fromName + " → " + toName + (trip === "roundtrip" ? " (round trip – return to be arranged)" : ""),
-      "Date: " + niceDate(date),
-      "Bus: " + d.bus.name + " (" + d.bus.depLabel + " → " + d.bus.arrLabel + ")",
-      "Seats: " + d.ids.join(", "),
-      "Boarding: " + state.boarding,
-      "Dropping: " + state.dropping,
-      "Total: KES " + money(d.total)
+  /* ---------- Passenger details + WhatsApp message ---------- */
+
+  // Returns the cleaned passenger details, or null (and shows errors) if something is missing
+  function readPassenger() {
+    const p = {
+      name: clean(els.passName.value),
+      id: clean(els.passId.value).replace(/\s+/g, ""),
+      phone: els.passPhone.value.replace(/[\s\-().]/g, ""),
+      luggage: els.passLuggage.value,
+      medical: clean(els.passMedical.value).slice(0, 120) || "None specified"
+    };
+
+    const checks = [
+      [els.passName, p.name.length >= 3 && /[A-Za-z]/.test(p.name), "Enter your full name as it appears on your ID."],
+      [els.passId, /^[A-Za-z0-9]{5,20}$/.test(p.id), "Enter your ID or passport number."],
+      [els.passPhone, /^\+?\d{9,13}$/.test(p.phone), "Enter a valid phone number, e.g. 0712345678."]
     ];
-    return lines.join("\n");
+
+    let firstBad = null;
+    checks.forEach(function (c) {
+      setFieldError(c[0], c[1] ? "" : c[2]);
+      if (!c[1] && !firstBad) firstBad = c[0];
+    });
+
+    if (firstBad) {
+      firstBad.focus();
+      return null;
+    }
+    return p;
+  }
+
+  function buildMessage(p) {
+    const d = details();
+    const bar = "*━━━━━━━━━━━━━━━━━━━━━*";
+    const rule = "---------------------------------------------";
+    const tripType = trip === "roundtrip" ? "Round Trip (return to be arranged)" : "One-Way";
+
+    return [
+      bar,
+      "   *BUSCAR COACH*",
+      "   _Comfort in Motion Across East Africa_",
+      bar,
+      "",
+      "*OFFICIAL BOOKING REQUEST*",
+      rule,
+      "*Route:* _" + clean(fromName).toUpperCase() + " to " + clean(toName).toUpperCase() + "_",
+      "*Trip Type:* _" + tripType + "_",
+      "*Date of Travel:* _" + date + "_",
+      "*Scheduled Departure:* _" + d.bus.depLabel + "_",
+      "*Service Class:* _" + titleCase(d.bus.name) + "_",
+      "",
+      "*PASSENGER INFORMATION:*",
+      "• *Name:* _" + p.name + "_",
+      "• *ID / Passport:* _" + p.id + "_",
+      "• *Contact Phone:* _" + p.phone + "_",
+      "",
+      "*SEAT RESERVATION:*",
+      "• *Selected Seat(s):* *" + d.ids.join(", ") + "*",
+      "• *Total Payable Fare:* *KES " + money(d.total) + "*",
+      "",
+      "*TRAVEL STATIONS:*",
+      "• *Boarding Point:* *" + clean(state.boarding) + "*",
+      "• *Alighting Point:* *" + clean(state.dropping) + "*",
+      "",
+      "*ADDITIONAL SPECIFICATIONS:*",
+      "• *Luggage Allowance:* _" + p.luggage + "_",
+      "• *Special Medical Needs:* _" + p.medical + "_",
+      "",
+      bar,
+      "_Thank you for choosing Buscar. This request has been pre-validated and formatted via the official online booking engine._"
+    ].join("\n");
   }
 
   function openCheckout() {
@@ -419,7 +492,10 @@
     els.modalList.innerHTML = rows.map(function (r) {
       return "<div><dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd></div>";
     }).join("");
-    els.modalError.hidden = true;
+
+    els.modalForm.querySelectorAll(".field.has-error").forEach(function (f) { f.classList.remove("has-error"); });
+    els.step1.hidden = false;
+    els.step2.hidden = true;
     els.modal.hidden = false;
     document.body.classList.add("is-locked");
     setTimeout(function () { els.passName.focus(); }, 30);
@@ -468,23 +544,27 @@
     els.droppingSel.addEventListener("change", function () { state.dropping = this.value; });
     els.checkout.addEventListener("click", openCheckout);
 
-    // modal
+    // checkout dialog
     els.modal.addEventListener("click", function (e) {
       if (e.target.closest("[data-close]")) closeCheckout();
     });
 
+    els.modalForm.addEventListener("input", function (e) {
+      const field = e.target.closest(".field");
+      if (field) field.classList.remove("has-error");
+    });
+
     els.modalForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      const name = els.passName.value.trim();
-      if (!name) {
-        els.modalError.hidden = false;
-        els.passName.focus();
-        return;
-      }
-      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage(name));
+      const p = readPassenger();
+      if (!p) return;
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(buildMessage(p));
+      els.waLink.href = url;
+      els.step1.hidden = true;
+      els.step2.hidden = false;
       window.open(url, "_blank", "noopener");
-      closeCheckout();
-      toast("Opening WhatsApp…");
+      els.waLink.focus();
     });
 
     // modify trip

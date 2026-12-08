@@ -4,7 +4,13 @@
   // ---------- WhatsApp help (edit these two lines) ----------
   // Number: country code + number, digits only (no +, spaces or leading 0)
   const WHATSAPP_NUMBER = "254792865636";
-  const WHATSAPP_MESSAGE = "need some help with booking";
+  const WHATSAPP_MESSAGE = [
+    "Hello BUSCAR Coach,",
+    "",
+    "I would like some assistance with a booking enquiry. Kindly advise me on the available routes, schedules and fares.",
+    "",
+    "Thank you."
+  ].join("\n");
 
   // ---------- Cookie bar ----------
   const cookieBar = document.getElementById("cookieBar");

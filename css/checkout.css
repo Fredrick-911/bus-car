@@ -1,0 +1,96 @@
+/* ============================================
+   BUSCAR – Checkout dialog fields
+   Extends css/search.css (load it after search.css)
+   ============================================ */
+
+.modal__fields {
+  display: grid;
+  gap: 12px;
+}
+
+.modal__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field select {
+  height: 42px;
+  padding: 0 34px 0 12px;
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
+  appearance: none;
+  -webkit-appearance: none;
+  font-size: 15px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.field select:focus {
+  outline: 0;
+  border-color: var(--ink);
+}
+
+.field__opt {
+  font-style: normal;
+  font-weight: 400;
+  color: #8a8a8a;
+}
+
+.field__error {
+  display: none;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--red);
+}
+
+.field.has-error .field__error {
+  display: block;
+}
+
+.field.has-error input,
+.field.has-error select {
+  border-color: var(--red);
+}
+
+.modal__fields + .modal__actions {
+  margin-top: 18px;
+}
+
+/* ---------- Step 2: request ready ---------- */
+
+.modal__done {
+  display: grid;
+  gap: 12px;
+  text-align: center;
+  padding: 6px 0 2px;
+}
+
+.modal__done h3 {
+  margin-bottom: 0;
+}
+
+.modal__done p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+.modal__done .btn {
+  width: 100%;
+}
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .modal__row {
+    grid-template-columns: 1fr;
+  }
+}
