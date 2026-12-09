@@ -6,7 +6,7 @@
   "use strict";
 
   /* ================= CONFIG ================= */
-  const WHATSAPP_NUMBER = "254792865636";        // same BUSCAR number as footer.js / pages.js
+  const WHATSAPP_NUMBER = "254751611435";        // same BUSCAR number as footer.js / pages.js
   const MAX_SEATS = 5;
 
   const D = window.BuscarData;

@@ -7,7 +7,7 @@
   "use strict";
 
   // BUSCAR WhatsApp number: country code + number, digits only
-  const WHATSAPP_NUMBER = "254792865636";
+  const WHATSAPP_NUMBER = "254751611435";
 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 

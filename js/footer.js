@@ -3,7 +3,7 @@
 
   // ---------- WhatsApp help (edit these two lines) ----------
   // Number: country code + number, digits only (no +, spaces or leading 0)
-  const WHATSAPP_NUMBER = "254792865636";
+  const WHATSAPP_NUMBER = "254751611435";
   const WHATSAPP_MESSAGE = [
     "Hello BUSCAR Coach,",
     "",
